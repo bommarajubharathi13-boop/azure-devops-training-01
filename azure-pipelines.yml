@@ -1,0 +1,35 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+- task: ArchiveFiles@2
+  displayName: 'Package Employee Application'
+  inputs:
+    rootFolderOrFile: '$(Build.SourceDirectory)/employee-app'
+    includeRootFolder: false
+    archiveType: zip
+    archiveFile: '$(Build.ArtifactStagingDirectory)/employee-app.zip'
+    replaceExistingArchive: true
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Application Artifact'
+  inputs: 
+     targetPath: '$(Build.ArtifactStagingDirectoryemployee-app.zip'
+     artifact: 'employee-app'
+- task: AzureWebApp@1
+  displayName: 'Deploy to Azure App Service'
+  inputs:
+    azureSubscription: 'emp-connection'
+    appType: 'webApp'
+    appName: 'rg-employee-project'
+    package: $(Build.ArtifactStagingDirectory)/employee-app.zip
+
+
