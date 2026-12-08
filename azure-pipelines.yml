@@ -14,7 +14,7 @@ steps:
 - task: ArchiveFiles@2
   displayName: 'Package Employee Application'
   inputs:
-    rootFolderOrFile: '$(Build.SourceDirectory)/employee-app'
+    rootFolderOrFile: '$(Build.SourceDirectory)/devops-git-training'
     includeRootFolder: false
     archiveType: zip
     archiveFile: '$(Build.ArtifactStagingDirectory)/employee-app.zip'
@@ -22,7 +22,7 @@ steps:
 - task: PublishPipelineArtifact@1
   displayName: 'Publish Application Artifact'
   inputs: 
-     targetPath: '$(Build.ArtifactStagingDirectoryemployee-app.zip'
+     targetPath: '$(Build.ArtifactStagingDirectory)/employee-app.zip'
      artifact: 'employee-app'
 - task: AzureWebApp@1
   displayName: 'Deploy to Azure App Service'
